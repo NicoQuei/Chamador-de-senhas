@@ -1,0 +1,32 @@
+LOGO OFICIAL DA CÂMARA
+======================
+
+Salve o arquivo do logo oficial nesta pasta com o nome exato:
+
+    logo-camara.svg
+
+Assim que o arquivo existir, ele aparece automaticamente no cabeçalho das cinco
+telas — nenhuma alteração de código é necessária. Enquanto não estiver aqui, o
+sistema exibe um wordmark ("CÂMARA DE / FORTALEZA") no lugar.
+
+Formato
+-------
+Prefira SVG: escala sem perder nitidez na TV, que é onde o logo aparece maior.
+Se só houver PNG, use fundo transparente e pelo menos 400px de altura, e ajuste
+o caminho em src/components/Marca.tsx (a linha do atributo src).
+
+Cor
+---
+O logo é usado sobre fundo teal escuro nos cabeçalhos, então precisa ser a
+versão em branco / monocromática clara. A versão colorida sobre fundo teal
+perderia contraste.
+
+Cores da marca já aplicadas no sistema (src/styles/tokens.css)
+--------------------------------------------------------------
+    --marca-teal   #009B8E   fundo do logo
+    --marca-ouro   #FDB913   coroa da torre
+    --marca-azul   #9AD4E3   corpo da torre
+
+Foram lidas por amostragem da imagem enviada. Se a Câmara tiver manual de marca
+com os códigos oficiais, corrija esses três valores e o sistema inteiro
+acompanha — todas as demais cores derivam deles.

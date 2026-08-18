@@ -1,0 +1,83 @@
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: var(--e5);
+  transform: translateX(-50%);
+  z-index: 60;
+
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  max-width: min(560px, calc(100vw - 2rem));
+  padding: var(--e3) var(--e3) var(--e3) var(--e4);
+  border-radius: var(--raio-sm);
+  border: 1px solid var(--borda);
+  border-left-width: var(--barra-grossa);
+  background: var(--superficie);
+  box-shadow: var(--sombra-2);
+  font-weight: var(--peso-medio);
+  color: var(--texto-forte);
+
+  animation: aviso-entrar 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.aviso__icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.aviso__texto {
+  flex: 1;
+  font-size: var(--t-14);
+  line-height: 1.45;
+}
+
+.aviso__fechar {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--texto-suave);
+  padding: var(--e1);
+  border-radius: var(--raio-sm);
+}
+
+.aviso__fechar:hover {
+  color: var(--texto-forte);
+}
+
+.aviso--erro {
+  border-left-color: var(--perigo);
+}
+
+.aviso--erro .aviso__icone {
+  color: var(--perigo);
+}
+
+.aviso--sucesso {
+  border-left-color: var(--sucesso);
+}
+
+.aviso--sucesso .aviso__icone {
+  color: var(--sucesso);
+}
+
+.aviso--info {
+  border-left-color: var(--primaria);
+}
+
+.aviso--info .aviso__icone {
+  color: var(--primaria);
+}
+
+@keyframes aviso-entrar {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

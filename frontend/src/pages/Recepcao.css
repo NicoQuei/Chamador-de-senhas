@@ -1,0 +1,607 @@
+/* ==========================================================================
+   Recepção — padrão institucional.
+   Superfícies planas separadas por filete; hierarquia por barra de acento.
+   ========================================================================== */
+
+.recepcao {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabeçalho ------------------------------------------------------------ */
+.recepcao__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e4);
+  padding: var(--e3) var(--e5);
+  background: var(--primaria-profunda);
+  border-bottom: 3px solid var(--prioridade-marca);
+}
+
+.recepcao__identidade {
+  display: flex;
+  align-items: center;
+  gap: var(--e4);
+  min-width: 0;
+}
+
+.recepcao__divisor {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.recepcao__voltar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--raio-sm);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: background var(--transicao), color var(--transicao);
+}
+
+.recepcao__voltar:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--branco);
+}
+
+.recepcao__modulo {
+  font-size: var(--t-12);
+  font-weight: var(--peso-extra);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--prioridade-marca);
+}
+
+.recepcao__titulo {
+  font-size: var(--t-18);
+  font-weight: var(--peso-forte);
+  color: var(--branco);
+  letter-spacing: -0.01em;
+}
+
+/* Corpo ---------------------------------------------------------------- */
+.recepcao__conteudo {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--e6);
+  padding: var(--e6) var(--e5);
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .recepcao__conteudo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cadastro -------------------------------------------------------------
+   O cadastro vem antes dos botões: o atendente preenche e o último clique
+   já é a decisão do tipo de senha. Um passo só, sem tela intermediária. */
+.cadastro {
+  padding: var(--e5);
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--primaria);
+  background: var(--superficie);
+  margin-bottom: var(--e6);
+}
+
+.cadastro__titulo {
+  font-size: var(--t-12);
+  font-weight: var(--peso-extra);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  padding-bottom: var(--e3);
+  margin-bottom: var(--e4);
+  border-bottom: 1px solid var(--borda);
+}
+
+.cadastro__campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e4);
+}
+
+@media (max-width: 640px) {
+  .cadastro__campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campo--dupla {
+  grid-column: 1 / -1;
+}
+
+.recepcao__instrucao {
+  font-size: var(--t-12);
+  font-weight: var(--peso-extra);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  margin-bottom: var(--e3);
+}
+
+.recepcao__botoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: var(--e4);
+}
+
+/* Os dois botões que definem a tela. Alvos enormes, legíveis em pé, a um metro.
+   A barra grossa à esquerda carrega o tipo — mesma gramática do painel. */
+.cartao-emissao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e1);
+  text-align: left;
+  padding: var(--e5);
+  min-height: 200px;
+  border: 1px solid var(--borda);
+  border-left: var(--barra-grossa) solid var(--normal);
+  border-radius: 0 var(--raio-sm) var(--raio-sm) 0;
+  background: var(--superficie);
+  transition: background var(--transicao), border-color var(--transicao);
+}
+
+.cartao-emissao:hover:not(:disabled) {
+  background: var(--normal-suave);
+  border-color: var(--normal-borda);
+  border-left-color: var(--normal);
+}
+
+.cartao-emissao:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.cartao-emissao__icone {
+  display: inline-flex;
+  margin-bottom: var(--e2);
+}
+
+.cartao-emissao__titulo {
+  font-size: var(--t-24);
+  font-weight: var(--peso-extra);
+  color: var(--texto-forte);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.cartao-emissao__descricao {
+  color: var(--texto-suave);
+  font-size: var(--t-14);
+  line-height: 1.45;
+}
+
+.cartao-emissao__fila {
+  margin-top: auto;
+  padding-top: var(--e4);
+  font-size: var(--t-14);
+  font-weight: var(--peso-forte);
+  color: var(--texto-suave);
+}
+
+.cartao-emissao__atalho {
+  position: absolute;
+  top: var(--e4);
+  right: var(--e4);
+  font-family: var(--fonte);
+  font-size: var(--t-12);
+  font-weight: var(--peso-extra);
+  padding: 3px 6px;
+  border-radius: var(--raio-sm);
+  border: 1px solid var(--borda);
+  background: var(--superficie-2);
+  color: var(--texto-suave);
+}
+
+.cartao-emissao--normal .cartao-emissao__icone {
+  color: var(--normal);
+}
+
+.cartao-emissao--prioridade {
+  border-left-color: var(--prioridade-marca);
+}
+
+.cartao-emissao--prioridade .cartao-emissao__icone {
+  color: var(--prioridade);
+}
+
+.cartao-emissao--prioridade:hover:not(:disabled) {
+  background: var(--prioridade-suave);
+  border-color: var(--prioridade-borda);
+  border-left-color: var(--prioridade-marca);
+}
+
+/* Campos --------------------------------------------------------------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e1);
+}
+
+.campo__rotulo {
+  font-size: var(--t-12);
+  font-weight: var(--peso-forte);
+  color: var(--texto);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.campo__entrada {
+  padding: var(--e2) var(--e3);
+  min-height: 42px;
+  border-radius: var(--raio-sm);
+  border: 1px solid var(--cinza-5);
+  background: var(--superficie);
+  font-size: var(--t-16);
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.campo__entrada:focus {
+  outline: none;
+  border-color: var(--primaria);
+  box-shadow: inset 0 0 0 1px var(--primaria);
+}
+
+/* Erro: borda espessa à esquerda + mensagem com ícone. Cor sozinha não comunica. */
+.campo__entrada.is-invalido {
+  border-color: var(--perigo);
+  border-left-width: var(--barra);
+  background: var(--perigo-suave);
+}
+
+.campo__entrada.is-invalido:focus {
+  box-shadow: inset 0 0 0 1px var(--perigo);
+}
+
+.campo__erro {
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+  font-size: var(--t-12);
+  font-weight: var(--peso-medio);
+  color: var(--perigo);
+}
+
+.campo__erro::before {
+  content: '!';
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--perigo);
+  color: var(--branco);
+  font-size: 10px;
+  font-weight: var(--peso-extra);
+}
+
+/* Seta do select: mesma chevron do conjunto de ícones, embutida como SVG.
+   Antes eram dois gradientes fingindo um triângulo. */
+select.campo__entrada {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23454545' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E");
+  background-position: calc(100% - 12px) center;
+  background-repeat: no-repeat;
+  padding-right: var(--e6);
+}
+
+/* Lateral -------------------------------------------------------------- */
+.recepcao__lateral {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e4);
+}
+
+.painel-lateral {
+  padding: var(--e4);
+  border: 1px solid var(--borda);
+  background: var(--superficie);
+}
+
+.painel-lateral__titulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e2);
+  font-size: var(--t-12);
+  font-weight: var(--peso-extra);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  padding-bottom: var(--e3);
+  margin-bottom: var(--e3);
+  border-bottom: 1px solid var(--borda);
+}
+
+.painel-lateral__dica {
+  font-size: var(--t-12);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: var(--peso-medio);
+}
+
+.painel-lateral__dica strong {
+  color: var(--primaria);
+}
+
+/* Indicadores como tabela de dados, não como grade de cartõezinhos. */
+.indicadores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--borda);
+  border-left: 1px solid var(--borda);
+}
+
+.indicador {
+  padding: var(--e3);
+  border-right: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.indicador--destaque {
+  background: var(--primaria-clara);
+}
+
+.indicador__valor {
+  font-size: var(--t-24);
+  font-weight: var(--peso-extra);
+  color: var(--texto-forte);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.indicador--destaque .indicador__valor {
+  color: var(--primaria-escura);
+}
+
+.indicador__rotulo {
+  font-size: var(--t-12);
+  color: var(--texto-suave);
+  font-weight: var(--peso-medio);
+}
+
+.lista-senhas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lista-senhas__item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--e3);
+  padding: var(--e3) 0 var(--e3) var(--e3);
+  border-bottom: 1px solid var(--borda);
+  border-left: var(--barra) solid var(--borda);
+}
+
+.lista-senhas__item:last-child {
+  border-bottom: 0;
+}
+
+.lista-senhas__principal {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.lista-senhas__nome {
+  font-size: var(--t-12);
+  color: var(--texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lista-senhas__codigo {
+  font-size: var(--t-16);
+  font-weight: var(--peso-extra);
+  letter-spacing: 0.01em;
+}
+
+.lista-senhas__codigo.is-normal {
+  color: var(--normal);
+}
+
+.lista-senhas__codigo.is-prioridade {
+  color: var(--prioridade);
+}
+
+.lista-senhas__meta {
+  font-size: var(--t-12);
+  color: var(--texto-suave);
+  text-align: right;
+  line-height: 1.4;
+}
+
+.vazio {
+  padding: var(--e5) 0;
+  color: var(--texto-suave);
+  font-size: var(--t-14);
+}
+
+/* Comprovante ----------------------------------------------------------
+   Desenhado como um cupom: filete tracejado, tipografia grande, sem
+   arredondamento. Deve parecer papel, não modal de aplicativo. */
+.comprovante-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--e5);
+  background: rgba(7, 29, 65, 0.6);
+  animation: comprovante-fundo-entrar 160ms ease-out;
+}
+
+.comprovante {
+  width: min(420px, 100%);
+  padding: var(--e6);
+  background: var(--superficie);
+  box-shadow: var(--sombra-2);
+  border-top: var(--barra-grossa) solid var(--normal);
+  animation: comprovante-entrar 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.comprovante.is-prioridade {
+  border-top-color: var(--prioridade-marca);
+}
+
+.comprovante__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--e4);
+  margin-bottom: var(--e4);
+  border-bottom: 1px dashed var(--borda-forte);
+}
+
+.comprovante__hora {
+  font-size: var(--t-14);
+  color: var(--texto-suave);
+  font-weight: var(--peso-medio);
+}
+
+.comprovante__legenda {
+  font-size: var(--t-12);
+  font-weight: var(--peso-forte);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.comprovante__codigo {
+  font-size: var(--display-comprovante);
+  font-weight: var(--peso-extra);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--texto-forte);
+  margin: var(--e1) 0 var(--e4);
+}
+
+.comprovante__cliente {
+  font-size: var(--t-18);
+  font-weight: var(--peso-forte);
+  color: var(--texto-forte);
+}
+
+.comprovante__servico {
+  font-size: var(--t-14);
+  color: var(--texto-suave);
+  margin-bottom: var(--e4);
+}
+
+.comprovante__informacoes {
+  display: flex;
+  align-items: center;
+  gap: var(--e5);
+  padding: var(--e4) 0;
+  border-top: 1px dashed var(--borda-forte);
+  border-bottom: 1px dashed var(--borda-forte);
+}
+
+.comprovante__informacoes > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.comprovante__divisor {
+  width: 1px;
+  align-self: stretch;
+  background: var(--borda);
+}
+
+.comprovante__numero {
+  font-size: var(--t-30);
+  font-weight: var(--peso-extra);
+  color: var(--texto-forte);
+  line-height: 1;
+}
+
+.comprovante__descricao {
+  font-size: var(--t-12);
+  color: var(--texto-suave);
+}
+
+.comprovante__orientacao {
+  margin: var(--e4) 0 var(--e5);
+  font-size: var(--t-14);
+  color: var(--texto-suave);
+  line-height: 1.45;
+}
+
+.comprovante__acoes {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--e3);
+}
+
+@keyframes comprovante-fundo-entrar {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes comprovante-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Impressão: sai só o comprovante, no tamanho de bobina térmica. */
+@media print {
+  .recepcao__topo,
+  .recepcao__conteudo,
+  .aviso,
+  .comprovante__acoes {
+    display: none !important;
+  }
+
+  .comprovante-fundo {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+
+  .comprovante {
+    width: 100%;
+    box-shadow: none;
+    border: 0;
+    border-top: 4px solid #000;
+  }
+
+  .comprovante__codigo {
+    color: #000;
+  }
+}

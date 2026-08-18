@@ -1,0 +1,75 @@
+/* Fonte servida pelo próprio projeto (pacote npm com os .woff2 locais).
+   Nada de CDN: a TV precisa funcionar sem internet. */
+@import '@fontsource-variable/inter';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Números de senha, contadores e relógios precisam de largura fixa por dígito,
+   senão o texto "pula" a cada atualização. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Foco em amarelo institucional: aparece tanto sobre branco quanto sobre o
+   azul do painel, o que um anel azul não conseguiria. */
+:focus-visible {
+  outline: 3px solid var(--prioridade-marca);
+  outline-offset: 2px;
+  border-radius: var(--raio-sm);
+}
+
+.somente-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

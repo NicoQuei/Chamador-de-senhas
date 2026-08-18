@@ -1,0 +1,524 @@
+/* ==========================================================================
+   Painel da TV — fundo claro, senha e guichê lado a lado.
+
+   Duas decisões governam esta tela:
+
+   1. SENHA E GUICHÊ TÊM O MESMO PESO. A pessoa precisa dos dois números, e
+      hierarquizar um sobre o outro obriga a ler em duas etapas. Ficam lado a
+      lado, no mesmo corpo, com o rótulo pequeno em cima de cada um.
+
+   2. FUNDO BRANCO. Os números pretos sobre branco dão o maior contraste
+      possível (16.7:1) — é o que atravessa uma sala de espera iluminada. O
+      teal da Câmara fica no cabeçalho, no rodapé e nos detalhes.
+
+   O painel não tem cartão flutuante, sombra nem gradiente: blocos separados
+   por filete, como toda a identidade do sistema.
+   ========================================================================== */
+
+.painel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+/* Topo ------------------------------------------------------------------ */
+.painel__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e5);
+  padding: var(--e3) var(--e6);
+  background: var(--primaria);
+  border-bottom: 4px solid var(--marca-ouro);
+}
+
+.painel__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e4);
+  min-width: 0;
+}
+
+.painel__logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.painel__divisor {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.painel__identidade {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.painel__orgao {
+  font-size: var(--t-16);
+  font-weight: var(--peso-forte);
+  color: var(--branco);
+}
+
+/* 0.92 e não 0.8: abaixo disso o branco translúcido cai para 4.03:1 sobre o teal. */
+.painel__data {
+  font-size: var(--t-12);
+  color: rgba(255, 255, 255, 0.92);
+  text-transform: capitalize;
+}
+
+.painel__ferramentas {
+  display: flex;
+  align-items: center;
+  gap: var(--e4);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.painel__voz,
+.painel__botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: var(--e2) var(--e3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--raio-sm);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: var(--t-12);
+  font-weight: var(--peso-medio);
+  transition: background var(--transicao), color var(--transicao);
+}
+
+.painel__voz:hover,
+.painel__botao:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--branco);
+}
+
+.painel__voz.is-alerta {
+  color: var(--marca-ouro);
+  border-color: var(--marca-ouro);
+}
+
+.painel__relogio {
+  font-size: var(--t-30);
+  font-weight: var(--peso-extra);
+  color: var(--branco);
+  letter-spacing: -0.02em;
+}
+
+/* Conteúdo -------------------------------------------------------------- */
+.painel__conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 22%);
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  .painel__conteudo {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+}
+
+/* Chamada em destaque ---------------------------------------------------
+   Eixo vertical único e centralizado. Sem barra lateral: numa composição
+   centrada ela puxaria o olho para fora do eixo. O tipo da senha é dito pelo
+   rótulo (ícone + texto) e, na prioridade, pelo fundo âmbar. */
+.chamada {
+  display: grid;
+  place-items: center;
+  padding: var(--e5) var(--e6);
+  min-width: 0;
+  text-align: center;
+  background: var(--branco);
+}
+
+/* Prioridade NÃO pinta o fundo. Tingir a tela inteira de âmbar derruba o
+   contraste dos números e some com o branco que faz o painel ler de longe.
+   O aviso fica contido na tarja do rótulo e na cor do guichê. */
+
+.chamada__pilha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.chamada__rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  font-size: var(--display-apoio);
+  font-weight: var(--peso-forte);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primaria);
+  /* Compensa o espaço que o letter-spacing adiciona depois da última letra,
+     senão o bloco fica visivelmente fora do eixo central. */
+  padding-left: 0.22em;
+}
+
+/* Tarja dourada: concentra o aviso de prioridade num elemento pequeno em vez
+   de espalhá-lo pelo fundo. Texto quase preto sobre o ouro dá 8.5:1. */
+.chamada--prioridade .chamada__rotulo {
+  color: var(--texto-forte);
+  background: var(--marca-ouro);
+  padding: 0.35em 0.9em 0.35em calc(0.9em + 0.22em);
+  border-radius: var(--raio-sm);
+}
+
+.chamada__senha {
+  font-size: var(--display-senha);
+  font-weight: var(--peso-extra);
+  line-height: var(--entrelinha-justa);
+  letter-spacing: -0.045em;
+  color: var(--texto-forte);
+}
+
+.chamada__senha--vazia {
+  color: var(--borda-forte);
+}
+
+.chamada__cliente {
+  font-size: var(--display-nome);
+  font-weight: var(--peso-black);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--texto-forte);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chamada__servico {
+  font-size: var(--display-apoio);
+  font-weight: var(--peso-forte);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+/* Guichê: fecha a pilha, separado por respiro e por um filete curto — a última
+   informação que a pessoa precisa antes de levantar da cadeira. */
+.chamada__guiche {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--e3);
+  margin-top: clamp(1rem, 3vh, 2.5rem);
+  padding-top: clamp(0.75rem, 2vh, 1.5rem);
+  border-top: 2px solid var(--borda-forte);
+}
+
+.chamada__guiche-rotulo {
+  font-size: var(--display-apoio);
+  font-weight: var(--peso-forte);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+/* Preto, como a senha: os dois números que a pessoa precisa ler têm o mesmo
+   tratamento. Cor aqui só criaria uma hierarquia que não existe. */
+.chamada__guiche-numero {
+  font-size: var(--display-guiche);
+  font-weight: var(--peso-extra);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--texto-forte);
+}
+
+/* Realce da chamada nova: pulsação de fundo, sem movimento de layout —
+   deslocamento numa TV atrapalha justamente quem está tentando ler. */
+.chamada--destaque {
+  animation: chamada-realce 1.4s ease-out 3;
+}
+
+@keyframes chamada-realce {
+  0%,
+  100% {
+    background: var(--branco);
+  }
+  30% {
+    background: var(--primaria-clara);
+  }
+}
+
+.chamada--prioridade.chamada--destaque {
+  animation-name: chamada-realce-prioridade;
+}
+
+/* O realce é o único momento em que a cor toma a tela — e passa em 4 segundos,
+   voltando ao branco. Estado de repouso é sempre branco. */
+@keyframes chamada-realce-prioridade {
+  0%,
+  100% {
+    background: var(--branco);
+  }
+  30% {
+    background: var(--prioridade-suave);
+  }
+}
+
+/* Lateral --------------------------------------------------------------- */
+/* Branco também aqui: a coluna se separa por filete, não por fundo cinza. */
+.painel__lateral {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--e4);
+  border-left: 1px solid var(--borda-forte);
+  background: var(--branco);
+}
+
+.painel__subtitulo {
+  font-size: var(--t-12);
+  font-weight: var(--peso-extra);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  padding-bottom: var(--e3);
+  border-bottom: 1px solid var(--borda-forte);
+}
+
+.anteriores {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Cada item repete a gramática da chamada principal: senha à esquerda,
+   guichê à direita, identificação embaixo. */
+.anterior {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 var(--e3);
+  padding: var(--e3) 0 var(--e3) var(--e3);
+  border-bottom: 1px solid var(--borda);
+  border-left: var(--barra) solid var(--primaria);
+  margin-bottom: -1px;
+}
+
+.anterior.is-prioridade {
+  border-left-color: var(--marca-ouro);
+}
+
+.anterior__codigo {
+  grid-column: 1;
+  font-size: var(--t-30);
+  font-weight: var(--peso-extra);
+  letter-spacing: -0.02em;
+  color: var(--texto-forte);
+  line-height: 1.05;
+}
+
+.anterior__guiche {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  min-width: 2.2ch;
+  padding: 2px var(--e2);
+  border-radius: var(--raio-sm);
+  background: var(--primaria);
+  color: var(--branco);
+  font-size: var(--t-20);
+  font-weight: var(--peso-extra);
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* O selo do guichê é sempre teal, inclusive nas prioritárias: ele identifica o
+   guichê, não o tipo da senha. Quem marca o tipo é a barra à esquerda do item. */
+
+.anterior__cliente {
+  grid-column: 1 / -1;
+  font-size: var(--t-14);
+  font-weight: var(--peso-forte);
+  color: var(--texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.anterior__servico {
+  grid-column: 1 / -1;
+  font-size: var(--t-12);
+  color: var(--texto-suave);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.anterior--vazio {
+  border-left-color: var(--borda);
+  color: var(--texto-suave);
+  font-size: var(--t-14);
+  padding: var(--e4) var(--e3);
+}
+
+/* Rodapé ---------------------------------------------------------------- */
+.painel__rodape {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0;
+  border-top: 1px solid var(--borda-forte);
+  background: var(--branco);
+}
+
+.guiches {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.guiche-status {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--e2);
+  padding: var(--e3) var(--e4);
+  border-right: 1px solid var(--borda);
+  border-top: 4px solid transparent;
+}
+
+/* Guichê ocupado é marcado só pela faixa teal no topo — sem preencher a célula,
+   o rodapé inteiro permanece branco.
+
+   Não há variante dourada aqui de propósito. O rodapé responde "qual guichê está
+   com qual senha"; se ela é prioritária já se lê no próprio código (P...). Marcar
+   isso de novo em ouro daria dois significados à mesma cor, competindo com a tarja
+   de prioridade da chamada principal. */
+.guiche-status.is-ocupado {
+  border-top-color: var(--primaria);
+}
+
+/* --texto e não --texto-suave: sobre o teal claro do guichê ocupado o suave
+   cairia para 4.38:1. */
+.guiche-status__nome {
+  font-size: var(--t-12);
+  font-weight: var(--peso-forte);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+.guiche-status__senha {
+  font-size: var(--t-24);
+  font-weight: var(--peso-extra);
+  color: var(--texto-forte);
+  letter-spacing: -0.02em;
+}
+
+.guiche-status:not(.is-ocupado) .guiche-status__senha {
+  font-size: var(--t-14);
+  font-weight: var(--peso-normal);
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.painel__resumo {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  padding: var(--e3) var(--e5);
+  background: var(--primaria);
+}
+
+.painel__resumo-valor {
+  font-size: var(--t-38);
+  font-weight: var(--peso-extra);
+  line-height: 1;
+  color: var(--marca-ouro);
+}
+
+.painel__resumo-rotulo {
+  font-size: var(--t-12);
+  line-height: 1.3;
+  max-width: 15ch;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Sobreposição de ativação do áudio ------------------------------------- */
+.ativar-som {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: var(--e5);
+  background: rgba(1, 46, 42, 0.9);
+}
+
+.ativar-som__caixa {
+  width: min(520px, 100%);
+  padding: var(--e7);
+  border-radius: var(--raio-md);
+  border-top: 6px solid var(--marca-ouro);
+  background: var(--superficie);
+  box-shadow: var(--sombra-2);
+}
+
+.ativar-som__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--e4);
+  border-radius: var(--raio-sm);
+  background: var(--primaria-clara);
+  color: var(--primaria);
+}
+
+.ativar-som__titulo {
+  font-size: var(--t-24);
+  font-weight: var(--peso-extra);
+  letter-spacing: -0.015em;
+  color: var(--texto-forte);
+}
+
+.ativar-som__texto {
+  margin: var(--e3) 0 var(--e5);
+  color: var(--texto-suave);
+  font-size: var(--t-16);
+  line-height: var(--entrelinha);
+}
+
+.ativar-som__botao {
+  width: 100%;
+  padding: var(--e4) var(--e5);
+  border: 0;
+  border-radius: var(--raio-sm);
+  background: var(--primaria);
+  color: var(--branco);
+  font-size: var(--t-18);
+  font-weight: var(--peso-extra);
+  transition: background var(--transicao);
+}
+
+.ativar-som__botao:hover {
+  background: var(--primaria-escura);
+}
+
+.ativar-som__rodape {
+  margin-top: var(--e4);
+  font-size: var(--t-12);
+  color: var(--texto-suave);
+}

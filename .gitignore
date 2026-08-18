@@ -1,0 +1,58 @@
+# ==========================================================================
+# DADOS PESSOAIS — nunca versionar
+#
+# O banco H2 guarda nome, CPF e telefone de cidadãos atendidos. O repositório
+# é público: um único commit desses arquivos expõe dado pessoal de forma
+# permanente (o histórico do Git não esquece, mesmo depois de apagado).
+# ==========================================================================
+data/
+*.mv.db
+*.trace.db
+*.lock.db
+*.sql
+*.csv
+
+# Segredos
+# Nada de curinga tipo *token* aqui: ele engoliria o tokens.css do design system.
+.env
+.env.*
+!.env.example
+application-local.yml
+application-prod.yml
+application-secrets.yml
+
+# Build — Java
+target/
+*.class
+
+# Build — Node
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+
+# Logs e temporários
+*.log
+logs/
+npm-debug.log*
+yarn-error.log*
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+
+# Ferramentas locais
+.claude/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

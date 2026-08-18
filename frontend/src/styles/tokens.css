@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Tokens de design — Central da Cidadania / Câmara Municipal de Fortaleza.
+
+   A paleta sai da marca da Câmara:
+     · teal do fundo do logo ......... #009B8E
+     · ouro da coroa da torre ........ #FDB913
+     · azul do corpo da torre ........ #9AD4E3
+
+   Duas dessas cores não podem ser usadas como vieram, e isso define a estrutura:
+
+   1. O teal da marca dá 3.45:1 contra branco — reprova em texto normal nos dois
+      sentidos. Fica reservado para o logo e peças grandes. Quem carrega texto é o
+      #00786E, um tom abaixo (5.37:1), visualmente a mesma cor.
+   2. O ouro dá 1.73:1 sobre branco. Só existe como barra, borda e anel de foco em
+      fundo claro. Como texto, apenas sobre o teal profundo do painel (8.01:1).
+
+   No painel da TV as cores voltam a ser as do brasão: senha normal em azul-torre,
+   prioridade em ouro-coroa, sobre teal profundo.
+
+   Demais regras herdadas do sistema anterior: hierarquia por filete e barra, escala
+   tipográfica fixa, raio escasso, duas elevações.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Marca ----------------------------------------------------------
+     Valores lidos do logo. Se a Câmara fornecer o manual com os códigos
+     oficiais, é aqui que se corrige — e o sistema inteiro acompanha. */
+  --marca-teal: #009b8e;
+  --marca-ouro: #fdb913;
+  --marca-azul: #9ad4e3;
+
+  /* ---- Neutros ------------------------------------------------------- */
+  --branco: #ffffff;
+  --cinza-1: #f6f8f8;
+  --cinza-2: #e9eded;
+  --cinza-3: #dbe1e1;
+  --cinza-4: #c4cccc;
+  --cinza-5: #8d9897;
+  --cinza-6: #66716f;
+  --cinza-7: #414a49;
+  --cinza-8: #16201f;
+
+  /* ---- Superfícies e texto ------------------------------------------- */
+  --fundo: var(--cinza-1);
+  --superficie: var(--branco);
+  --superficie-2: var(--cinza-1);
+  --superficie-3: var(--cinza-2);
+  --borda: var(--cinza-3);
+  --borda-forte: var(--cinza-4);
+
+  --texto-forte: var(--cinza-8);
+  --texto: var(--cinza-7);
+  --texto-suave: var(--cinza-6);
+  --texto-inverso: var(--branco);
+
+  /* ---- Teal institucional ---------------------------------------------
+     --primaria carrega texto e fundo de cabeçalho; --marca-teal é só a marca. */
+  --primaria: #00786e;
+  --primaria-escura: #00615a;
+  --primaria-profunda: #012e2a;
+  --primaria-clara: #e2f2f0;
+  --primaria-borda: #b5dcd7;
+
+  /* ---- Tipos de senha -------------------------------------------------
+     Nunca comunicadas só por cor: sempre acompanham rótulo e ícone. */
+  --normal: #00695f;
+  --normal-suave: #e2f2f0;
+  --normal-borda: #b5dcd7;
+
+  --prioridade: #7a5000;
+  --prioridade-suave: #fff6e0;
+  --prioridade-borda: var(--marca-ouro);
+  --prioridade-marca: var(--marca-ouro);
+
+  /* ---- Estados --------------------------------------------------------
+     Verde-grama, propositalmente distante do teal para não se confundirem.
+     Tons escolhidos para passar em AA também sobre o próprio fundo suave,
+     que é como aparecem nos selos de situação do histórico. */
+  --sucesso: #177528;
+  --sucesso-suave: #e4f4e6;
+  --perigo: #c81f0f;
+  --perigo-suave: #fdeae8;
+  --alerta: #7a5000;
+  --alerta-suave: #fff6e0;
+
+  /* ---- Tipografia ------------------------------------------------------
+     Uma família só. Peso e tamanho fazem toda a hierarquia. */
+  --fonte: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 600;
+  --peso-black: 700;
+  --peso-extra: 800;
+
+  /* Escala fixa, razão 1.250. Use SEMPRE um destes degraus. */
+  --t-12: 0.75rem;
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-18: 1.125rem;
+  --t-20: 1.25rem;
+  --t-24: 1.5rem;
+  --t-30: 1.875rem;
+  --t-38: 2.375rem;
+  --t-48: 3rem;
+
+  /* Únicos tamanhos fluidos do sistema — exclusivos do painel da TV, onde o texto
+     precisa acompanhar a diagonal da tela.
+
+     Os quatro empilham num eixo só, então cada um é limitado por vw E por vh: numa
+     TV widescreen o gargalo é a altura, não a largura, e sem o `min()` a pilha
+     transbordaria para fora da tela. */
+  --display-senha: clamp(4rem, min(15vw, 24vh), 32rem);
+  --display-nome: clamp(1.5rem, min(4vw, 6vh), 8rem);
+  --display-guiche: clamp(2.2rem, min(7vw, 11vh), 14rem);
+  --display-apoio: clamp(0.9rem, min(1.7vw, 2.6vh), 3rem);
+  /* Comprovante da recepção: grande, mas limitado à largura do cupom. */
+  --display-comprovante: clamp(4rem, 15vw, 5.5rem);
+
+  --entrelinha-justa: 1.05;
+  --entrelinha: 1.5;
+
+  /* ---- Espaçamento (grade de 4px) ------------------------------------ */
+  --e1: 4px;
+  --e2: 8px;
+  --e3: 12px;
+  --e4: 16px;
+  --e5: 24px;
+  --e6: 32px;
+  --e7: 48px;
+  --e8: 64px;
+
+  /* ---- Raio: três valores, e olhe lá -------------------------------- */
+  --raio-0: 0;
+  --raio-sm: 4px;
+  --raio-md: 8px;
+  --raio-pill: 999px;
+
+  /* ---- Elevação: dois níveis reais ----------------------------------- */
+  --sombra-1: 0 1px 2px rgba(1, 46, 42, 0.08);
+  --sombra-2: 0 8px 24px rgba(1, 46, 42, 0.18);
+
+  /* Barra de acento à esquerda — o recurso de hierarquia da casa. */
+  --barra: 4px;
+  --barra-grossa: 6px;
+
+  --transicao: 140ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* O painel da TV é CLARO.
+   Números escuros sobre branco puro dão 16.7:1 — nenhum esquema escuro chega perto,
+   e é isso que atravessa uma sala de espera iluminada. O teal da Câmara fica no
+   cabeçalho, no rodapé e nos detalhes; o ouro marca a prioridade.
+
+   Herda quase tudo do tema claro: só o branco puro e um cinza de apoio mudam. */
+.tema-painel {
+  --fundo: var(--branco);
+  --superficie: var(--branco);
+  --superficie-2: var(--cinza-1);
+  --superficie-3: var(--cinza-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

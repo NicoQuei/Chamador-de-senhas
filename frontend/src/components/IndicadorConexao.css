@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Indicador de conexão.
+
+   Vive exclusivamente sobre o cabeçalho teal (--primaria) das três telas, e é
+   por isso que não usa --sucesso / --perigo: aqueles tons são calibrados para
+   fundo branco. O verde de sucesso sobre o teal dava 1.08:1 — literalmente
+   invisível. Aqui as cores são escolhidas contra o teal.
+
+   Os dois estados também não se distinguem só por cor:
+   "Ao vivo" é discreto; "Reconectando…" vira tarja dourada e pisca.
+   ========================================================================== */
+
+.conexao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  font-size: var(--t-12);
+  font-weight: var(--peso-forte);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.conexao__ponto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Operando: texto branco (5.37:1) com o ponto em verde-claro (3.86:1).
+   Discreto de propósito — é o estado normal e não deve disputar atenção. */
+.conexao--ativa {
+  color: var(--branco);
+}
+
+.conexao--ativa .conexao__ponto {
+  background: #8ff09c;
+}
+
+/* Caiu: tarja dourada com texto quase preto (9.62:1). Precisa saltar, porque a
+   tela pode estar exibindo dado velho sem ninguém perceber. */
+.conexao--caida {
+  color: var(--texto-forte);
+  background: var(--marca-ouro);
+  padding: var(--e1) var(--e2);
+  border-radius: var(--raio-sm);
+  animation: conexao-alerta 1.2s steps(1) infinite;
+}
+
+@keyframes conexao-alerta {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.55;
+  }
+}

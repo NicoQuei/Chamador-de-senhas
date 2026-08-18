@@ -1,0 +1,45 @@
+/* Etiqueta retangular com barra à esquerda — o mesmo recurso do painel e das
+   listas. Nada de pílula: cápsula arredondada é justamente o clichê que
+   estávamos tirando. */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  border: 1px solid transparent;
+  border-left-width: var(--barra);
+  border-radius: 0 var(--raio-sm) var(--raio-sm) 0;
+  font-weight: var(--peso-forte);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.etiqueta--sm {
+  font-size: var(--t-12);
+  padding: var(--e1) var(--e2);
+}
+
+.etiqueta--md {
+  font-size: var(--t-12);
+  padding: 6px var(--e3);
+}
+
+.etiqueta--lg {
+  font-size: var(--t-14);
+  padding: var(--e2) var(--e4);
+}
+
+.etiqueta--normal {
+  color: var(--normal);
+  background: var(--normal-suave);
+  border-color: var(--normal-borda);
+  border-left-color: var(--normal);
+}
+
+.etiqueta--prioridade {
+  color: var(--prioridade);
+  background: var(--prioridade-suave);
+  border-color: var(--prioridade-borda);
+  border-left-color: var(--prioridade-marca);
+}

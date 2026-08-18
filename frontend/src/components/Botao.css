@@ -1,0 +1,134 @@
+/* Botões institucionais: retângulo com raio pequeno, sem sombra e sem
+   deslocamento no clique. O estado ativo escurece o fundo — a peça não
+   "flutua", ela reage. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+  border: 1px solid transparent;
+  border-radius: var(--raio-sm);
+  font-weight: var(--peso-forte);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  transition: background var(--transicao), border-color var(--transicao),
+    color var(--transicao);
+}
+
+.botao:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Tamanhos ------------------------------------------------------------- */
+.botao--md {
+  padding: var(--e2) var(--e4);
+  font-size: var(--t-14);
+  min-height: 40px;
+}
+
+.botao--lg {
+  padding: var(--e3) var(--e5);
+  font-size: var(--t-16);
+  min-height: 48px;
+}
+
+/* Alvo de toque generoso: usado nos botões críticos de recepção e guichê. */
+.botao--xl {
+  padding: var(--e4) var(--e6);
+  font-size: var(--t-20);
+  min-height: 64px;
+}
+
+.botao--bloco {
+  width: 100%;
+}
+
+/* Variantes ------------------------------------------------------------ */
+.botao--primario {
+  background: var(--primaria);
+  color: var(--branco);
+}
+
+.botao--primario:hover:not(:disabled) {
+  background: var(--primaria-escura);
+}
+
+.botao--secundario {
+  background: var(--superficie);
+  color: var(--primaria);
+  border-color: var(--primaria);
+}
+
+.botao--secundario:hover:not(:disabled) {
+  background: var(--primaria-clara);
+}
+
+.botao--sucesso {
+  background: var(--sucesso);
+  color: var(--branco);
+}
+
+.botao--sucesso:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.botao--perigo {
+  background: var(--superficie);
+  color: var(--perigo);
+  border-color: var(--perigo);
+}
+
+.botao--perigo:hover:not(:disabled) {
+  background: var(--perigo-suave);
+}
+
+.botao--fantasma {
+  background: transparent;
+  color: var(--texto-suave);
+}
+
+.botao--fantasma:hover:not(:disabled) {
+  background: var(--superficie-3);
+  color: var(--texto-forte);
+}
+
+/* Detalhes internos ---------------------------------------------------- */
+.botao__atalho {
+  font-family: var(--fonte);
+  font-size: var(--t-12);
+  font-weight: var(--peso-forte);
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: var(--raio-sm);
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.botao--secundario .botao__atalho,
+.botao--perigo .botao__atalho,
+.botao--fantasma .botao__atalho {
+  background: var(--superficie-2);
+  border-color: var(--borda);
+  color: var(--texto-suave);
+}
+
+.botao__icone {
+  display: inline-flex;
+  line-height: 1;
+}
+
+.botao__girador {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: botao-girar 700ms linear infinite;
+}
+
+@keyframes botao-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}

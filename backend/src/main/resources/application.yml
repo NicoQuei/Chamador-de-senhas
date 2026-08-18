@@ -1,0 +1,111 @@
+server:
+  port: 8080
+  compression:
+    enabled: true
+
+spring:
+  application:
+    name: chamador-central
+
+  datasource:
+    url: jdbc:h2:file:./data/chamador;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/Sao_Paulo
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+  mvc:
+    async:
+      # 0 = sem timeout no container; quem controla o ciclo do SSE é o próprio SseEmitter.
+      request-timeout: 0
+
+chamador:
+  # Prioritárias consecutivas antes de obrigar uma normal. 0 desliga a regra (FIFO puro).
+  proporcao-prioridade: 2
+  # Quantas chamadas anteriores aparecem na TV.
+  tamanho-historico-painel: 4
+  # Tempo de atendimento assumido enquanto não há histórico do dia.
+  previsao-padrao-minutos: 5
+  # false = a TV mostra "Maria A."; true = mostra o nome completo.
+  # O painel é visto por toda a sala de espera — pense duas vezes antes de ligar.
+  exibir-nome-completo-no-painel: false
+  # Opções de serviço apresentadas na recepção.
+  servicos:
+    - SPS
+    - INSS
+    - ETUFOR
+    - MEI
+
+  # Retenção de dados pessoais — AMBOS DESLIGADOS NESTA INSTALAÇÃO.
+  #
+  # A Central da Cidadania é órgão da Câmara Municipal: o histórico de atendimento ao
+  # cidadão é documento público, com dever de guarda, e a LGPD prevê base legal própria
+  # para tratamento pela administração pública (art. 7º, II e III; art. 23). Nada é
+  # apagado nem anonimizado.
+  #
+  # Desempenho não é motivo para apagar: ~20 MB por ano, e a tela de histórico pagina
+  # no banco. A base pode crescer por anos sem impacto.
+  #
+  # Se algum dia for preciso ativar:
+  #   anonimizar-apos-dias: apaga nome, CPF e telefone, mantendo a linha e todos os
+  #     números — o histórico e os relatórios continuam completos, sem dado pessoal.
+  #   excluir-apos-dias: remove a linha de vez.
+  # Em ambos, 0 = desligado.
+  retencao:
+    anonimizar-apos-dias: 0
+    excluir-apos-dias: 0
+    hora-da-limpeza: 3
+
+  # Botão de WhatsApp no histórico.
+  #
+  # Abre a conversa do requerente com a mensagem já escrita. O envio em si continua
+  # sendo um clique da pessoa — navegador não dispara WhatsApp sozinho; só a API
+  # oficial do WhatsApp Business faz isso, e ela exige conta Meta Business, número
+  # verificado e modelo de mensagem aprovado pela Meta.
+  #
+  # Marcadores disponíveis: {nome} {senha} {servico} {data}
+  # Editar o texto aqui muda o botão para todo mundo (exige reiniciar o backend).
+  whatsapp:
+    ativo: true
+    ddi: "55"
+    mensagem: >-
+      Olá, {nome}! Aqui é a Central da Cidadania da Câmara Municipal de Fortaleza.
+      Entramos em contato sobre o seu atendimento de {servico} (senha {senha})
+      do dia {data}. Ficamos à disposição.
+  origens-permitidas:
+    - http://localhost:5173
+    - http://127.0.0.1:5173
+    - http://localhost:4173
+  # Guichês da Central da Cidadania. Os números seguem a numeração física das
+  # posições de atendimento — começam no 3.
+  #
+  # O zero à esquerda não é enfeite: a listagem ordena por nome, e sem ele um
+  # "Guichê 10" apareceria antes do "Guichê 3". A locução do painel remove o zero
+  # antes de falar, então a TV anuncia "guichê três".
+  guiches-iniciais:
+    - Guichê 03
+    - Guichê 04
+    - Guichê 05
+    - Guichê 06
+
+logging:
+  level:
+    br.com.chamador: INFO

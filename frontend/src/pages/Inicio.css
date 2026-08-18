@@ -1,0 +1,130 @@
+/* Tela inicial: alinhada à esquerda, com faixa institucional no topo.
+   Nada centralizado — texto centralizado com subtítulo é justamente a
+   composição de landing page genérica que estávamos evitando. */
+.inicio {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--e6);
+  padding: var(--e7) var(--e5);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.inicio__topo {
+  display: flex;
+  align-items: center;
+  padding-bottom: var(--e5);
+  border-bottom: 1px solid var(--borda);
+}
+
+.inicio__cabecalho {
+  max-width: 62ch;
+  padding-left: var(--e4);
+  border-left: var(--barra-grossa) solid var(--primaria);
+}
+
+.inicio__orgao {
+  font-size: var(--t-12);
+  font-weight: var(--peso-extra);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primaria);
+  margin-bottom: var(--e2);
+}
+
+.inicio__titulo {
+  font-size: var(--t-38);
+  font-weight: var(--peso-extra);
+  color: var(--texto-forte);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.inicio__subtitulo {
+  margin-top: var(--e3);
+  color: var(--texto-suave);
+  font-size: var(--t-16);
+  line-height: var(--entrelinha);
+}
+
+/* Um filete só separa os três cartões, que compartilham as bordas. */
+.inicio__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  border: 1px solid var(--borda);
+  background: var(--superficie);
+}
+
+.cartao-tela {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding: var(--e5);
+  border-right: 1px solid var(--borda);
+  border-top: 3px solid transparent;
+  text-decoration: none;
+  transition: background var(--transicao), border-color var(--transicao);
+}
+
+.cartao-tela:last-child {
+  border-right: 0;
+}
+
+.cartao-tela:hover {
+  background: var(--primaria-clara);
+  border-top-color: var(--primaria);
+}
+
+.cartao-tela__numero {
+  font-size: var(--t-12);
+  font-weight: var(--peso-extra);
+  letter-spacing: 0.1em;
+  color: var(--borda-forte);
+}
+
+.cartao-tela__icone {
+  display: inline-flex;
+  color: var(--primaria);
+  margin: var(--e2) 0;
+}
+
+.cartao-tela__titulo {
+  font-size: var(--t-20);
+  font-weight: var(--peso-extra);
+  letter-spacing: -0.015em;
+  color: var(--texto-forte);
+}
+
+.cartao-tela__descricao {
+  color: var(--texto);
+  font-size: var(--t-14);
+  line-height: var(--entrelinha);
+  flex: 1;
+}
+
+.cartao-tela__onde {
+  margin-top: var(--e4);
+  padding-top: var(--e3);
+  border-top: 1px solid var(--borda);
+  font-size: var(--t-12);
+  font-weight: var(--peso-forte);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.cartao-tela__seta {
+  position: absolute;
+  top: var(--e5);
+  right: var(--e5);
+  display: inline-flex;
+  color: var(--borda-forte);
+  transition: color var(--transicao);
+}
+
+.cartao-tela:hover .cartao-tela__seta {
+  color: var(--primaria);
+}

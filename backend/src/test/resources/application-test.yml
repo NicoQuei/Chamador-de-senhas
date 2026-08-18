@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:chamador-test;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  h2:
+    console:
+      enabled: false
+
+chamador:
+  proporcao-prioridade: 2
+  tamanho-historico-painel: 4
+  previsao-padrao-minutos: 5
+  guiches-iniciais: []
+
+logging:
+  level:
+    br.com.chamador: WARN

@@ -1,0 +1,41 @@
+.marca__imagem {
+  display: block;
+  width: auto;
+}
+
+/* Wordmark: reproduz o ritmo da marca — linha superior leve e muito espaçada,
+   linha inferior pesada e justa. */
+.marca {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.marca__linha1 {
+  font-size: var(--t-12);
+  font-weight: var(--peso-medio);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  /* Compensa o espaço que o letter-spacing adiciona depois da última letra. */
+  margin-right: -0.42em;
+}
+
+.marca__linha2 {
+  font-size: var(--t-20);
+  font-weight: var(--peso-extra);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.marca--claro {
+  color: var(--branco);
+}
+
+.marca--escuro .marca__linha1 {
+  color: var(--texto-suave);
+}
+
+.marca--escuro .marca__linha2 {
+  color: var(--primaria);
+}
